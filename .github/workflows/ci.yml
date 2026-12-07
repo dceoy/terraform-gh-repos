@@ -53,6 +53,7 @@ jobs:
       submit-dependencies: true
       snapshot-correlator: terraform-source
       search-path: .
+      terraform-version: 1.17.2
   terraform-lock-files-upgrade:
     if: github.event_name == 'workflow_dispatch' && inputs.workflow == 'upgrade'
     permissions:
@@ -63,6 +64,7 @@ jobs:
       terraform-working-directories: |
         envs/dceoy
         modules/org
+      terraform-version: 1.17.2
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   dependabot-auto-merge:
